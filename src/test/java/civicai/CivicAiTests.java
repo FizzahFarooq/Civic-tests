@@ -119,7 +119,9 @@ class CivicAiTests {
     @Test
     void t08_reportWithoutPhotoShowsError() {
         open("#/report");
-        visible(By.id("send")).click();
+        WebElement sendBtn = visible(By.id("send"));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", sendBtn);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", sendBtn);
         wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("msg"), "Add a photo"));
         assertTrue(driver.findElement(By.id("msg")).getText().contains("photo"));
     }
